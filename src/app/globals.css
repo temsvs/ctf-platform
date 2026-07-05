@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --background: #050505;
+    --foreground: #ffffff;
+  }
+
+  html,
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: Inter, Arial, sans-serif;
+    overflow-x: hidden;
+  }
+
+  ::selection,
+  ::-moz-selection {
+    background-color: #00ff66 !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000;
+  }
+}
+
+@font-face {
+  font-family: "IntegralCF-Regular";
+  src: url("../../fonts/IntegralCF-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IntegralCF-Bold";
+  src: url("../../fonts/IntegralCF-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IntegralCF-Medium";
+  src: url("../../fonts/IntegralCF-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Gotham-Book";
+  src: url("../../fonts/Gotham-Book.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

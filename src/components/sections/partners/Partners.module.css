@@ -1,0 +1,105 @@
+.partners {
+  padding: 120px 0 140px 120px;
+  overflow: hidden;
+  background: #050505;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.textBlock {
+  flex-shrink: 0;
+  width: 520px;
+  padding-right: 48px;
+}
+
+.title {
+  margin: 0;
+  font-family: "IntegralCF-Medium", sans-serif;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 58px;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+.description {
+  margin: 32px 0 0;
+  font-family: "Gotham-Book", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #ffffff;
+}
+
+.marqueeShell {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+}
+
+.divider {
+  flex-shrink: 0;
+  width: 1px;
+  height: 365px;
+  background: #ffffff;
+}
+
+.logosArea {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 112px;
+  width: max-content;
+  pointer-events: none;
+  animation: partnersMarquee 40s linear infinite;
+}
+
+.trackPaused {
+  animation-play-state: paused;
+}
+
+.logo {
+  flex-shrink: 0;
+  opacity: 0.3;
+  pointer-events: auto;
+  transition: opacity 0.25s ease;
+}
+
+.logo:hover {
+  opacity: 1;
+}
+
+.logoImage {
+  display: block;
+  width: auto;
+  height: 130px;
+}
+
+.logoImageWide {
+  height: 118px;
+}
+
+.logoImageCompact {
+  height: 104px;
+}
+
+@keyframes partnersMarquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}

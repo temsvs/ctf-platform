@@ -1,0 +1,121 @@
+.header {
+  margin-top: 50px;
+  margin-right: 60px;
+  margin-left: 60px;
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 38px;
+}
+
+.brandWrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  height: 38px;
+}
+
+.logo {
+  display: block;
+}
+
+.brandText {
+  margin: 0;
+  font-family: "IntegralCF-Regular", sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
+  color: #00ff66;
+}
+
+.centerText {
+  pointer-events: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  font-family: "IntegralCF-Regular", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  color: #ffffff;
+  animation: welcomeBlink 3.2s ease-in-out infinite;
+  z-index: 1;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 38px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 30px;
+  border: none;
+  text-decoration: none;
+  font-family: "IntegralCF-Regular", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(0) scale(1);
+  z-index: 1;
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    background-color 0.22s ease,
+    color 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px) scale(1.01);
+}
+
+.button:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.buttonLogin {
+  border: 2px solid #00ff66;
+  background: transparent;
+  color: #00ff66;
+  border-radius: 20px;
+}
+
+.buttonLogin:hover {
+  background: rgb(0 255 102 / 12%);
+  box-shadow: 0 0 18px rgb(0 255 102 / 25%);
+}
+
+.buttonJoin {
+  background: #00ff66;
+  color: #000000;
+  border-radius: 20px;
+}
+
+.buttonJoin:hover {
+  background: #1aff75;
+  box-shadow: 0 0 18px rgb(0 255 102 / 35%);
+}
+
+@keyframes welcomeBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+}

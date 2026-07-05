@@ -1,0 +1,205 @@
+.training {
+  position: relative;
+  padding: 120px 60px 80px;
+  overflow: visible;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+.bgImage {
+  position: absolute;
+  left: -200px;
+  top: -500px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.25;
+  transform: rotate(-120deg);
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title {
+  margin: 0;
+  font-family: "IntegralCF-Medium", sans-serif;
+  font-size: 64px;
+  font-weight: 500;
+  line-height: 90px;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(-70px);
+}
+
+.cyber {
+  color: #00FF66;
+}
+
+.description {
+  margin: 28px 0 0;
+  max-width: 1000px;
+  font-family: "Gotham-Book", sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #FFFFFF;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(-56px);
+}
+
+.carouselWrap {
+  width: 100%;
+  opacity: 0;
+  transform: translateY(-70px);
+}
+
+.carousel {
+  position: relative;
+  width: 100%;
+  height: 660px;
+  margin-top: 48px;
+  overflow: visible;
+  z-index: 2;
+}
+
+.carouselArrow {
+  position: absolute;
+  top: 310px;
+  z-index: 5;
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #00FF66;
+  font-size: 56px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.carouselArrowLeft {
+  left: 0px;
+}
+
+.carouselArrowRight {
+  right: 0px;
+}
+
+.carouselArrow:hover {
+  transform: scale(1.08);
+}
+
+.carouselArrow:active {
+  transform: scale(0.96);
+}
+
+.card {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 460px;
+  height: 620px;
+  border-radius: 40px;
+  border: 2px solid #00FF66;
+  background: linear-gradient(
+    180deg,
+    rgb(44 164 0 / 10%) 0%,
+    rgb(0 255 102 / 20%) 100%
+  );
+  box-shadow: 0 0 28px rgb(0 255 102 / 20%);
+  transition:
+    transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1),
+    opacity 0.55s ease;
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+.cardInner {
+  width: 100%;
+  height: 100%;
+  border-radius: 38px;
+  overflow: hidden;
+  position: relative;
+}
+
+.cardImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cardContent {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 26px;
+  text-align: left;
+  padding: 10px 20px 20px 0px;
+  opacity: 1;
+  transition: opacity 0.22s ease;
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: "IntegralCF-Regular", sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.1;
+  color: #00FF66;
+  text-transform: uppercase;
+}
+
+.cardDescription {
+  margin: 12px 0 0;
+  font-family: "Gotham-Book", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #FFFFFF;
+}
+
+.card[data-pos="center"] {
+  z-index: 3;
+  opacity: 1;
+  transform: translateX(-50%) rotate(0deg) scale(1);
+  clip-path: none;
+}
+
+.card[data-pos="center"] .cardContent {
+  opacity: 1;
+}
+
+.card[data-pos="left"] {
+  z-index: 2;
+  opacity: 0.52;
+  transform: perspective(1200px) translateX(calc(-50% - 520px)) rotateY(-22deg) scale(0.80);
+  transform-origin: center center;
+}
+
+.card[data-pos="right"] {
+  z-index: 2;
+  opacity: 0.52;
+  transform: perspective(1200px) translateX(calc(-50% + 520px)) rotateY(32deg) scale(0.80);
+  transform-origin: center center;
+}
+
+.card[data-pos="hidden"] {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) rotate(0deg) scale(0.65);
+}
