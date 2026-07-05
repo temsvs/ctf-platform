@@ -43,8 +43,46 @@
 
 .stroke {
   color: transparent;
+  -webkit-text-fill-color: transparent;
   -webkit-text-stroke: 2px #00ff66;
   paint-order: stroke fill;
+}
+
+@media (max-width: 1024px) {
+  .phrase {
+    gap: 16px;
+    margin-right: 24px;
+    font-size: 56px;
+  }
+}
+
+@media (max-width: 768px) {
+  .scrollMarquee {
+    margin-top: -40px;
+    padding-bottom: 48px;
+  }
+
+  .phrase {
+    gap: 12px;
+    margin-right: 18px;
+    font-size: 36px;
+  }
+
+  .stroke {
+    -webkit-text-stroke-width: 1.5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .phrase {
+    gap: 10px;
+    margin-right: 14px;
+    font-size: 28px;
+  }
+
+  .stroke {
+    -webkit-text-stroke-width: 1px;
+  }
 }
 
 .srOnly {

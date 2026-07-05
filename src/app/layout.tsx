@@ -1,10 +1,15 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "CTF Terminal",
   description: "CTF platform landing page"
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1
 };
 
 type RootLayoutProps = Readonly<{

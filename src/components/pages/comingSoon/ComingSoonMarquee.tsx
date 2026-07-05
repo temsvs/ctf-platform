@@ -4,7 +4,24 @@ import { useEffect, useState } from "react";
 import styles from "./ComingSoonMarquee.module.css";
 
 const PHRASE_REPEAT = 6;
-const ROW_HEIGHT = 86;
+
+function getRowHeight() {
+  const width = window.innerWidth;
+
+  if (width <= 480) {
+    return 44;
+  }
+
+  if (width <= 768) {
+    return 52;
+  }
+
+  if (width <= 1024) {
+    return 68;
+  }
+
+  return 86;
+}
 
 function Row1Phrase() {
   return (
@@ -43,7 +60,7 @@ function MarqueeTrack({ variant }: { variant: 1 | 2 }) {
 }
 
 function getRowCount() {
-  return Math.max(6, Math.ceil(window.innerHeight / ROW_HEIGHT));
+  return Math.max(6, Math.ceil(window.innerHeight / getRowHeight()));
 }
 
 export function ComingSoonMarquee() {

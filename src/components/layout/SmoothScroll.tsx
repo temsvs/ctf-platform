@@ -21,11 +21,19 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
 
     gsap.registerPlugin(ScrollTrigger);
 
+    const isTouchDevice = window.matchMedia("(pointer: coarse)").matches;
+
+    if (isTouchDevice) {
+      ScrollTrigger.normalizeScroll(true);
+    }
+
     const lenis = new Lenis({
-      lerp: 0.08,
+      lerp: isTouchDevice ? 0.12 : 0.08,
       smoothWheel: true,
-      wheelMultiplier: 0.85,
-      touchMultiplier: 1.2
+      syncTouch: true,
+      syncTouchLerp: 0.1,
+      touchMultiplier: 1.4,
+      wheelMultiplier: 0.85
     });
 
     lenis.on("scroll", ScrollTrigger.update);
@@ -50,9 +58,12 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
 
     const handleRefresh = () => {
       lenis.resize();
+      ScrollTrigger.refresh();
     };
 
     ScrollTrigger.addEventListener("refresh", handleRefresh);
+    window.addEventListener("orientationchange", handleRefresh);
+    window.addEventListener("resize", handleRefresh);
 
     const tickerCallback = (time: number) => {
       lenis.raf(time * 1000);
@@ -61,10 +72,17 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
     gsap.ticker.add(tickerCallback);
     gsap.ticker.lagSmoothing(0);
 
+    ScrollTrigger.refresh();
+
     return () => {
       gsap.ticker.remove(tickerCallback);
       ScrollTrigger.removeEventListener("refresh", handleRefresh);
+      window.removeEventListener("orientationchange", handleRefresh);
+      window.removeEventListener("resize", handleRefresh);
       ScrollTrigger.scrollerProxy(document.documentElement, {});
+      if (isTouchDevice) {
+        ScrollTrigger.normalizeScroll(false);
+      }
       lenis.destroy();
       ScrollTrigger.refresh();
     };

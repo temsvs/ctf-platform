@@ -63,6 +63,10 @@ export function ScrollMarquee() {
         return Math.max(viewportWidth * 0.25, trackWidth * 0.15);
       };
 
+      const refreshScrollTrigger = () => {
+        ScrollTrigger.refresh();
+      };
+
       gsap.timeline({
         scrollTrigger: {
           trigger: reviewsTitle,
@@ -85,6 +89,16 @@ export function ScrollMarquee() {
           { x: () => -getMarqueeDistance(), ease: "none" },
           0
         );
+
+      window.addEventListener("resize", refreshScrollTrigger);
+      window.addEventListener("orientationchange", refreshScrollTrigger);
+
+      ScrollTrigger.refresh();
+
+      return () => {
+        window.removeEventListener("resize", refreshScrollTrigger);
+        window.removeEventListener("orientationchange", refreshScrollTrigger);
+      };
     }, section);
 
     return () => {
