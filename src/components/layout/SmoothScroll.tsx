@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { isComingSoonExperience } from "@/hooks/useCompactViewport";
 import "lenis/dist/lenis.css";
 
 type SmoothScrollProps = {
@@ -15,7 +16,7 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (pathname === "/coming-soon") {
+    if (isComingSoonExperience(pathname)) {
       return;
     }
 
@@ -56,14 +57,18 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
       }
     });
 
-    const handleRefresh = () => {
+    const handleLenisResize = () => {
+      lenis.resize();
+    };
+
+    const handleWindowResize = () => {
       lenis.resize();
       ScrollTrigger.refresh();
     };
 
-    ScrollTrigger.addEventListener("refresh", handleRefresh);
-    window.addEventListener("orientationchange", handleRefresh);
-    window.addEventListener("resize", handleRefresh);
+    ScrollTrigger.addEventListener("refresh", handleLenisResize);
+    window.addEventListener("orientationchange", handleWindowResize);
+    window.addEventListener("resize", handleWindowResize);
 
     const tickerCallback = (time: number) => {
       lenis.raf(time * 1000);
@@ -76,9 +81,9 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
 
     return () => {
       gsap.ticker.remove(tickerCallback);
-      ScrollTrigger.removeEventListener("refresh", handleRefresh);
-      window.removeEventListener("orientationchange", handleRefresh);
-      window.removeEventListener("resize", handleRefresh);
+      ScrollTrigger.removeEventListener("refresh", handleLenisResize);
+      window.removeEventListener("orientationchange", handleWindowResize);
+      window.removeEventListener("resize", handleWindowResize);
       ScrollTrigger.scrollerProxy(document.documentElement, {});
       if (isTouchDevice) {
         ScrollTrigger.normalizeScroll(false);
